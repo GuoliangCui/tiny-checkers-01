@@ -1,8 +1,12 @@
 # tiny-checkers-01: an alpha-beta checkers engine in 3,972 bytes
 
-`main.py` is the whole engine (Python 3.13, standard library only). It
-plays every game of the gauntlet through the env at `MAKEFUN_ENV_URL`
-(POST /game, POST /move) and exits when the env answers `done`.
+[![make.fun · tiny-checkers-01-run-20261201](https://make.fun/badge/tiny-checkers-01-run-20261201.svg)](https://make.fun/bounty/tiny-checkers-01-run-20261201?utm_source=github&utm_medium=readme&utm_campaign=tiny-checkers-01-run-20261201)
+[![rank](https://make.fun/badge/tiny-checkers-01-run-20261201/GuoliangCui/tiny-checkers-01/rank.svg)](https://make.fun/bounty/tiny-checkers-01-run-20261201/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=tiny-checkers-01-run-20261201)
+[![reward](https://make.fun/badge/tiny-checkers-01-run-20261201/GuoliangCui/tiny-checkers-01/reward.svg)](https://make.fun/bounty/tiny-checkers-01-run-20261201?utm_source=github&utm_medium=readme&utm_campaign=tiny-checkers-01-run-20261201)
+
+`main.py` is the whole engine (Python 3.13, stdlib only). It plays the
+gauntlet through the env at `MAKEFUN_ENV_URL` (POST /game, POST /move)
+and exits when the env answers `done`.
 
 ## Design
 
@@ -18,13 +22,11 @@ plays every game of the gauntlet through the env at `MAKEFUN_ENV_URL`
   budget of 16,000 nodes per move — never a clock, so a replay plays the
   same moves. A transposition table (exact / lower / upper bounds plus
   the best move) orders moves, captures are ordered by victim value,
-  and at the horizon the search extends through forced captures only,
-  which is where checkers tactics live. A root position with one legal
-  move is played at once.
-- The 40-ply no-capture draw is scored 0 inside the search (it is
-  checked before the no-move loss, as the rules state); a side with no
-  legal move scores as a loss, discounted by ply so faster wins and
-  slower losses are preferred.
+  and at the horizon the search extends through forced captures only.
+  A root position with one legal move is played at once.
+- The 40-ply no-capture draw is scored 0 inside the search (checked
+  before the no-move loss, as the rules state); a side with no legal
+  move loses, discounted by ply so faster wins are preferred.
 - Evaluation is incremental (updated by make/unmake): man 100, king
   about 285 with a centre bonus; men gain 7 per rank advanced, 12 one
   step from crowning, 6 for holding the home rank (back-rank guard),
